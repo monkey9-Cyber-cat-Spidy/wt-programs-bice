@@ -1,147 +1,173 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>WT External Lab Programs</title>
 <style>
-    body { font-family: Arial, sans-serif; background: #f3f3f3; padding: 30px; }
+    body { font-family: Arial; background:#f4f4f4; padding:20px; }
     h1 { text-align:center; }
     .card {
         background:white; padding:20px; margin:20px auto;
-        border-radius:10px; width:90%; max-width:800px;
+        border-radius:10px; width:90%; max-width:900px;
         box-shadow:0 0 10px rgba(0,0,0,0.2);
     }
     pre {
-        background:#272822; color:white; padding:15px;
+        background:#1e1e1e; color:#fff; padding:15px;
         border-radius:8px; overflow-x:auto;
     }
     button {
-        background:#007bff; color:white; padding:10px 20px;
-        border:none; border-radius:5px; cursor:pointer;
-        font-size:15px;
+        background:#007bff; color:white; border:none;
+        padding:10px 15px; border-radius:6px; cursor:pointer;
     }
     button:hover { background:#0056b3; }
 </style>
+
 <script>
-function downloadCode(filename, code) {
+function downloadCode(filename, elementId) {
+    const code = document.getElementById(elementId).innerText;
     const blob = new Blob([code], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
+
     const a = document.createElement("a");
     a.href = url;
     a.download = filename;
     a.click();
+
     URL.revokeObjectURL(url);
 }
 </script>
+
 </head>
 <body>
 
 <h1>WT External Lab – Programs</h1>
 
-<!-- PROGRAM 1 -->
-<div class="card">
-<h2>1. HTML Formatting Tags</h2>
-<pre id="code1">
-&lt;html&gt;
-&lt;head&gt;
-&lt;title&gt;Formatting Tags&lt;/title&gt;
-&lt;/head&gt;
-&lt;body bgcolor="yellow"&gt;
-&lt;h1&gt;WELCOME&lt;/h1&gt;
-&lt;b&gt;Bold Text&lt;/b&gt;&lt;br&gt;
-&lt;i&gt;Italic Text&lt;/i&gt;&lt;br&gt;
-&lt;u&gt;Underlined Text&lt;/u&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</pre>
 
-<button onclick="downloadCode('formatting_tags.html', document.getElementById('code1').innerText)">
-Download Code
-</button>
+<!-- PROGRAM 1: FORMATTING TAGS -->
+<div class="card">
+<h2>1. HTML – Formatting Tags</h2>
+<pre id="p1">
+<html>
+<head>
+<title>BSc Computers</title>
+</head>
+<body bgcolor="yellow">
+This is your first Html Program
+<h1>WELCOME</h1>
+<h2>WELCOME</h2>
+<h3>WELCOME</h3>
+<h4>WELCOME</h4>
+<h5>WELCOME</h5>
+<h6>WELCOME</h6>
+<b>MR COLLEGE</b><br>
+<i>MR COLLEGE</i><br>
+<u>MR COLLEGE</u>
+<p>Computer is an electronic device ,which is used to store information
+hfhfhdh dfhdhfdh vfdhfhdbd cbu c cshgsydbs gvshhsvhsfcsydhsbhs
+hsdhsbhsghsbdsbdshbdhdbhb</p>
+<img src="Penguins.jpg" height="100" width="100">
+<img src="Tulips.jpg" height="100" width="100">
+<a href="Koala.jpg">Animal</a>
+<a href="Letter.docx">Letter</a>
+</body>
+</html>
+</pre>
+<button onclick="downloadCode('formatting_tags.html','p1')">Download Code</button>
 </div>
 
-<!-- PROGRAM 2 -->
+
+
+<!-- PROGRAM 2: EXCEPTION HANDLING -->
 <div class="card">
-<h2>2. CSS Image Details</h2>
-<pre id="code2">
-&lt;html&gt;
-&lt;head&gt;
-&lt;title&gt;Image Details&lt;/title&gt;
-&lt;style&gt;
-img {
-    width:300px;
-    height:200px;
-    border:3px solid black;
-    padding:10px;
-    margin:20px;
+<h2>2. JavaScript – Exception Handling</h2>
+<pre id="p2">
+<html>
+<head>
+<title>Exception Handling</title>
+</head>
+<body>
+<script type="text/javascript">
+var x = prompt("Enter a Number", " ");
+try {
+    if (x > 10) {
+        throw "err1";
+    }
+    else if (x < 0) {
+        throw "err2";
+    }
+    else {
+        throw "err3";
+    }
 }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;h2&gt;Image with CSS&lt;/h2&gt;
-&lt;img src="https://dummyimage.com/300x200/000/fff" /&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</pre>
-
-<button onclick="downloadCode('css_image_details.html', document.getElementById('code2').innerText)">
-Download Code
-</button>
-</div>
-
-<!-- PROGRAM 3 -->
-<div class="card">
-<h2>3. JavaScript – Uppercase ↔ Lowercase Conversion</h2>
-<pre id="code3">
-&lt;html&gt;
-&lt;head&gt;
-&lt;title&gt;Case Conversion&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;script&gt;
-var text = prompt("Enter text:");
-var output = "";
-
-for (let i = 0; i &lt; text.length; i++) {
-    let ch = text[i];
-    if (ch &gt;= 'a' && ch &lt;= 'z') output += ch.toUpperCase();
-    else if (ch &gt;= 'A' && ch &lt;= 'Z') output += ch.toLowerCase();
-    else output += ch;
+catch(er) {
+    if (er == "err1") {
+        alert("The value is too high");
+    }
+    if (er == "err2") {
+        alert("The value is too low");
+    }
+    if (er == "err3") {
+        alert("The value is not a number");
+    }
 }
-document.write("Converted Text: " + output);
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+</script>
+</body>
+</html>
 </pre>
-
-<button onclick="downloadCode('case_conversion.js', document.getElementById('code3').innerText)">
-Download Code
-</button>
+<button onclick="downloadCode('exception_handling.html','p2')">Download Code</button>
 </div>
 
-<!-- PROGRAM 4 -->
+
+
+<!-- PROGRAM 3: TABLE – STUDENT DETAILS -->
 <div class="card">
-<h2>4. JavaScript – Sum of First N Natural Numbers</h2>
-<pre id="code4">
-&lt;html&gt;
-&lt;head&gt;
-&lt;title&gt;Sum of N Numbers&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;script&gt;
-var n = prompt("Enter N:");
-var sum = 0;
-for (var i = 1; i &lt;= n; i++) sum += i;
-document.write("Sum = " + sum);
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+<h2>3. HTML – Student Table</h2>
+<pre id="p3">
+<html>
+<head>
+<title>Table</title>
+</head>
+<body bgcolor="yellow">
+<h1 align="center">Student Details</h1>
+<center>
+<table border="1" style="background-color:yellow">
+<tr>
+    <th>Sno</th>
+    <th>SName</th>
+    <th>Group</th>
+    <th>Address</th>
+    <th>Photo</th>
+</tr>
+<tr>
+    <td>1</td>
+    <td>Naveen</td>
+    <td>MECs</td>
+    <td>214</td>
+    <td><img src="Tulips.jpg" height="100" width="100"></td>
+</tr>
+<tr>
+    <td>2</td>
+    <td>Duvansh</td>
+    <td>MSCs</td>
+    <td>215</td>
+    <td><img src="Tulips.jpg" height="100" width="100"></td>
+</tr>
+<tr>
+    <td>3</td>
+    <td>Kumar</td>
+    <td>MCCs</td>
+    <td>216</td>
+    <td><img src="Tulips.jpg" height="100" width="100"></td>
+</tr>
+</table>
+</center>
+</body>
+</html>
 </pre>
-
-<button onclick="downloadCode('sum_n_numbers.js', document.getElementById('code4').innerText)">
-Download Code
-</button>
+<button onclick="downloadCode('student_table.html','p3')">Download Code</button>
 </div>
+
 
 </body>
 </html>
