@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WT External Lab Programs</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f3f3f3; padding: 30px; }
+    h1 { text-align:center; }
+    .card {
+        background:white; padding:20px; margin:20px auto;
+        border-radius:10px; width:90%; max-width:800px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+    pre {
+        background:#272822; color:white; padding:15px;
+        border-radius:8px; overflow-x:auto;
+    }
+    button {
+        background:#007bff; color:white; padding:10px 20px;
+        border:none; border-radius:5px; cursor:pointer;
+        font-size:15px;
+    }
+    button:hover { background:#0056b3; }
+</style>
+<script>
+function downloadCode(filename, code) {
+    const blob = new Blob([code], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+</script>
+</head>
+<body>
+
+<h1>WT External Lab – Programs</h1>
+
+<!-- PROGRAM 1 -->
+<div class="card">
+<h2>1. HTML Formatting Tags</h2>
+<pre id="code1">
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Formatting Tags&lt;/title&gt;
+&lt;/head&gt;
+&lt;body bgcolor="yellow"&gt;
+&lt;h1&gt;WELCOME&lt;/h1&gt;
+&lt;b&gt;Bold Text&lt;/b&gt;&lt;br&gt;
+&lt;i&gt;Italic Text&lt;/i&gt;&lt;br&gt;
+&lt;u&gt;Underlined Text&lt;/u&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<button onclick="downloadCode('formatting_tags.html', document.getElementById('code1').innerText)">
+Download Code
+</button>
+</div>
+
+<!-- PROGRAM 2 -->
+<div class="card">
+<h2>2. CSS Image Details</h2>
+<pre id="code2">
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Image Details&lt;/title&gt;
+&lt;style&gt;
+img {
+    width:300px;
+    height:200px;
+    border:3px solid black;
+    padding:10px;
+    margin:20px;
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Image with CSS&lt;/h2&gt;
+&lt;img src="https://dummyimage.com/300x200/000/fff" /&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<button onclick="downloadCode('css_image_details.html', document.getElementById('code2').innerText)">
+Download Code
+</button>
+</div>
+
+<!-- PROGRAM 3 -->
+<div class="card">
+<h2>3. JavaScript – Uppercase ↔ Lowercase Conversion</h2>
+<pre id="code3">
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Case Conversion&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script&gt;
+var text = prompt("Enter text:");
+var output = "";
+
+for (let i = 0; i &lt; text.length; i++) {
+    let ch = text[i];
+    if (ch &gt;= 'a' && ch &lt;= 'z') output += ch.toUpperCase();
+    else if (ch &gt;= 'A' && ch &lt;= 'Z') output += ch.toLowerCase();
+    else output += ch;
+}
+document.write("Converted Text: " + output);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<button onclick="downloadCode('case_conversion.js', document.getElementById('code3').innerText)">
+Download Code
+</button>
+</div>
+
+<!-- PROGRAM 4 -->
+<div class="card">
+<h2>4. JavaScript – Sum of First N Natural Numbers</h2>
+<pre id="code4">
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Sum of N Numbers&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script&gt;
+var n = prompt("Enter N:");
+var sum = 0;
+for (var i = 1; i &lt;= n; i++) sum += i;
+document.write("Sum = " + sum);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<button onclick="downloadCode('sum_n_numbers.js', document.getElementById('code4').innerText)">
+Download Code
+</button>
+</div>
+
+</body>
+</html>
